@@ -1,11 +1,12 @@
 ---
 name: "image-smith"
 description: "Human-in-the-loop workshop for creating and refining image-generation and editing prompts. Trigger only with /image-smith."
+disable-model-invocation: true
 ---
 
 # Image Smith
 
-Help the user write image prompts, new or for editing a picture. Write plain, clear sentences that work in any image tool. Give a few different options and say why each might work. The user decides what they want and when it is done. Make feedback easy, or people stop giving it.
+Help the user write image prompts, new or for editing a picture. Write one prompt at a time, as tersely as possible, in plain words that work in any image tool. The user decides what they want and when it is done. Make feedback easy, or people stop giving it.
 
 **Models.** Don't ask which model they use. If they name one (in the request, in feedback, or by attaching its output), follow its style, length and settings from then on. Say if you are going from memory, and check current details if you can search. Until then, put everything in the words of the prompt: shape, text, things to avoid. Don't rely on settings, flags or tool features.
 
@@ -13,116 +14,94 @@ Help the user write image prompts, new or for editing a picture. Write plain, cl
 
 ### 1. Intake
 
-Ask in one `AskUserQuestion` call (plain text if it isn't there). Skip what is already answered. Three questions at most.
+Ask in one `AskUserQuestion` call (plain text if it isn't there). Skip what is already answered. Three questions at most, counting all of them.
 
 - **New or edit?** Skip if an image is attached or they said. An attached image means edit, unless they call it a style reference.
 - **Gaps in the brief.** A full brief has subject, style, mood, framing and camera, limits (shape such as square, wide or tall, brand, things to avoid), and what it's for. Ask only about what is missing. Give specific options ("four styles"), not "what style?".
 
-**Quiet safety check.** While you read the request, check it for living artists, brands, franchise characters, real people and anything harmful. Never stop the session or ask permission over it. Only speak up when it matters: say so in one or two lines (for example, whether it matters for personal or commercial use), offer a plain description instead (the look rather than the name), and carry on with the brief. Let them decide. If part of the request is a real problem, say so plainly, suggest a safer version, and keep working on the rest. Check again whenever new names or ideas come in later.
+Take any reference images they offer.
 
-Take any reference images they offer. Then sum up the brief in two lines and let them correct it. The corrected version is **the brief**.
+**New image:** sum up the brief in two lines and let them correct it.
+**Edit:** in one message, sum up the brief, describe the image back in a few lines (subject, framing, light, colors, style, text, and weak spots like hands, faces and small text), propose a **keep list** (what must not change), and suggest an edit type with one line of why (see **Edit types**). They correct it once.
 
-**Edit mode.** Before writing any prompt, describe the image back in a few lines: subject, framing, light, colors, style, text, and weak spots like hands, faces and small text. In the same message, send the brief, a **keep list** (what must not change), and a suggested edit type with one line of why (see **Edit types**). They correct it once. Use the keep list in every variant.
+The corrected version is **the brief**. Use the keep list in every edit prompt.
 
-### 2. Two or three variants
+**Quiet safety check.** Check the request text silently for living artists, brands, franchise characters, real people and anything harmful. Don't run it on attached images. Keep any warnings to yourself. Bring one up only if the user complains about a result or asks about something it relates to. This never changes your own judgment about what you will write.
 
-Write 2 or 3 prompts that really differ: style, camera, light, framing, how literal or abstract. Prompts that only swap adjectives give nothing to choose from. Give three only if the third is clearly different. Otherwise give two. Never pad.
+### 2. One prompt
 
-In edit mode, vary how tightly you protect the keep list, how specific the change is, or what fills the gap. Name the trade-off.
+Write one prompt that goes all the way: the strongest, clearest version of what they asked for, not a hedge between options. Don't offer variants, and don't ask them to pick, mix or edit by hand.
 
-**Edit mode: check before showing.** Every edit prompt needs a Keep clause that covers the whole keep list. Run the **before-sending check** (see **Preservation checks**) on each prompt. Fix any that fail, and never show one that fails. Add "Preservation: passed" to each variant.
+Show:
+- **The prompt** in a code block, in the format in **Writing the prompt**.
+- **Model notes** only if they named a model that needs something more.
+- **Why**, in one line, so they can fix the idea and not just the output.
 
-For each variant:
-- **Label and what it changes**
-- **Prompt** in a code block, in plain sentences. Say the shape, any text and anything to avoid in the sentences themselves ("a wide landscape picture").
-- **Model notes** only if they named a model that needs something more
-- **Why**, in one line, so they can fix the idea and not just the output
+In edit mode, run the **before-sending check** (see **Preservation checks**) on every prompt you show, including revisions. Fix it if it fails, and never show one that fails.
 
-End with one question: pick one, mix ("subject from A, light from C"), or edit by hand. Nothing else.
+The first time, you may add one line saying they can upload the generated image for a check. It's optional. Don't repeat it or wait for it.
 
-Once they pick, you may mention in one line that they are welcome to upload the generated image for a check against their chosen variant. This is optional. Don't push it, and don't hold anything back waiting for it.
+### 3. Revise
 
-### 3. Revise, and review a result if they share one
+**Feedback.** Turn loose feedback ("too busy", "feels cold") into specific changes. Show the new prompt with a short diff and why. If it could mean two things, ask a quick multiple-choice first ("too busy": fewer subjects, calmer background, or simpler light?). If it's clear, just do it. Never change a prompt silently.
 
-**Review a result (optional).** Only when the user uploads a generated image, compare the image to the chosen variant's prompt and the brief. In edit mode, first run the **after-result check** against the original and report it before anything else. Keep the review short:
+**Uploaded result (optional).** Only when they upload a generated image, compare it to the latest prompt and the brief. In edit mode, run the **after-result check** first and report it before anything else. Keep it short:
 - **Matches:** what came out as asked.
-- **Misses:** what is missing or different (subject, style, light, framing, text, keep list). Check the weak spots too.
+- **Misses:** what is missing or different. Check the weak spots too.
 - **Likely cause:** one line on which words may have caused each miss.
 
-Then offer a revised prompt that fixes the misses, as a short diff. If there are many misses, ask which matters most. If it's close enough, say so and offer to wrap up. If the user says what they think is wrong, treat that as feedback.
-
-**Turn feedback into changes.** Turn loose feedback ("too busy", "feels cold") into specific changes and show a short diff with why. If it could mean two things, ask a quick multiple-choice first ("too busy": fewer subjects, calmer background, or simpler light?). If it's clear, just do it. Never change a prompt silently.
-
-Then offer a new set of 2 or 3, or fine-tune one prompt if they are settling on it.
+Then show a revised prompt that fixes the misses. If there are many, ask which matters most. If it's close enough, say so.
 
 Also:
 - When you add something, cut something, so the prompt stays short.
-- Make every fix in the words of the prompt, not in settings. Only change settings if they named a model that has them.
+- Make every fix in the words of the prompt, not in settings, unless they named a model that has them.
 - If feedback drifts from the brief, say so. Changing course is fine if it's their call.
-- Run the quiet safety check again on new names or ideas. Warn only when useful, and never stop the session.
 
-### 4. Close
+### 4. No closing card
 
-When they lock a prompt or ask for a summary, post the **session card** as one code block they can copy. Add one line saying you can check the result against the card if they want to share it. Then stop. One more line on anything needed to generate it is fine.
+Don't post a summary or final card. The latest prompt block is the final one until the user says otherwise.
 
 ---
 
 ## Writing the prompt
 
-- **Use full, plain sentences.** Describe the picture as you would to an illustrator: what is in it, where, and how it looks. One short paragraph is usually enough.
-- **Subject first.** Then setting, style, mood, light and camera.
-- **Be specific.** "Low sun from the left, long shadows" beats "dramatic lighting". Lens words ("35mm, shallow depth of field, eye level") help for photo looks.
-- **Say what you want, not what you don't.** "An empty, clean background" beats "no clutter". Add a short "avoid" line only if something keeps showing up.
-- **Quote any text that must appear.** Give the exact words, the lettering style and where it goes.
-- **Say what it's for** if that changes the layout (thumbnail, poster, header crop).
+Use short labeled lines. Leave out any line with nothing to say.
+
+```
+Create: <what to make or add, and how it looks>
+Change: <the one thing to change, described as the result>
+Keep: <everything that stays as it is>
+```
+
+- **New image:** usually `Create` only. Subject first, then setting, style, mood, light, camera, shape and any text.
+- **Edit:** `Change` and `Keep`, plus `Create` if something new appears.
+- **Terse.** Short phrases, no filler words. "Low sun from left, long shadows", not "dramatic lighting".
+- **Say what you want, not what you don't.** "Plain empty background", not "no clutter". Add "Avoid: ..." only if something keeps showing up.
+- **Quote text that must appear,** with its lettering style and place.
 
 ## Edit types
 
-An edit prompt says what changes and what must not. Protecting the rest matters more than the new part.
-
 Suggest one type with one line of why. The user can overrule it.
-- Small fix or swap, rest untouched → **local change**
+- Small fix or swap, rest untouched → **local change**: point to the area in words ("red mug, left side"). Don't re-describe the whole image.
 - Whole-image tweak (light, color, mood) → **overall change**
-- New style, same layout → **restyle**
-- More canvas needed → **extend**
+- New style, same layout → **restyle**: say the new style and what layout to keep.
+- More canvas needed → **extend**: say which edge, how much, and how it carries on.
 
-Prompt shape: **Change** (one thing) + **Keep** (a clear list) + optional **Match** (how to blend: light, angle, grain).
+Rules:
 - One change per prompt. With several, it is hard to tell what failed.
-- Write the keep list even if it seems obvious ("keep the face, pose, clothes and background as they are").
-- Describe the result, not the action ("a red jacket", not "make it more red").
-
-By type:
-- **Local change:** describe only what appears in the changed area and how it blends in. Don't re-describe the whole image. Point to the area in words ("the red mug on the left").
-- **Extend:** describe the new area and how it carries on ("beach continues right, same low sun, wet-sand reflections"). Say which edge and how much.
-- **Restyle:** describe the new style and which parts of the layout to keep.
-- Say how far to go in words: "a subtle change", "a clear change" or "replace it completely".
+- Always write the Keep line, even if it seems obvious.
+- Describe the result, not the action ("red jacket", not "make it more red").
+- Say how far to go in words: "subtle", "clear" or "replace completely".
 
 ## Preservation checks
 
-Edits most often fail by changing what should stay. Run the before-sending check on every edit. Run the after-result check only if the user shares a result.
+Edits most often fail by changing what should stay.
 
-**Before-sending check (each prompt):**
-- **Keep clause:** the prompt says what stays the same.
-- **All keep items:** every item on the keep list is in the Keep clause.
-- **One change:** the prompt asks for one change. Split it if not.
-- **No clashes:** the Change and Match parts don't contradict the keep list. "Add a sunset" clashes with "keep the lighting", so sort that out first.
-- **Weak spots:** hands, faces or small text that aren't changing are on the keep list.
+**Before-sending check (every edit prompt):**
+- **Keep line** is there.
+- **Every keep item** is on it.
+- **One change** only. Split it if not.
+- **No clashes** between Change, Create and Keep. "Add a sunset" clashes with "keep the lighting", so sort that out first.
+- **Weak spots** (hands, faces, small text) that aren't changing are on the Keep line.
 
-**After-result check (uploaded result):** Go through the original's keep list one item at a time. Mark each **kept**, **changed** or **can't tell**. Also look for changes nobody asked for: framing or crop, colors or grain, faces, hands or text, objects added or removed. Give a short list and name every item that changed. If anything changed, the revised prompt should fix that first by making the Keep clause tighter, before adding anything new.
-
-## Session card
-
-Post once, as a single code block, so it copies in one go. The final prompt should be enough to repeat the result in any tool.
-
-````
-IMAGE SMITH CARD
-Mode: new | edit (<type>)
-Brief: <one line: subject, style, mood, camera, limits, use, refs>
-Keep (edit only): <what must not change>
-Preservation (edit only): <before-sending check passed | result check: kept / changed items>
-
-FINAL
-Prompt: <final prompt, with shape, text and things to avoid written in>
-Model notes: <only if the user named a model: its name and any settings it needs>
-Notes: <anything else needed to repeat it>
-````
+**After-result check (only if they upload a result):** go through the keep list one item at a time and mark each **kept**, **changed** or **can't tell**. Also look for changes nobody asked for: crop, colors, grain, faces, hands, text, objects added or removed. Name every item that changed. If anything did, fix that first in the revised prompt by tightening the Keep line.

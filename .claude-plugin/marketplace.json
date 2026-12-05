@@ -9,7 +9,7 @@
       "name": "image-smith",
       "source": "./image-smith",
       "description": "Human-in-the-loop workshop for creating and refining image-generation and editing prompts.",
-      "version": "2",
+      "version": "3",
       "strict": false,
       "skills": [
         "./"
