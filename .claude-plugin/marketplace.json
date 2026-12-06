@@ -1,20 +1,10 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: image-smith, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: prompt-smith, sift-the-web, elicit, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
   "plugins": [
-    {
-      "name": "image-smith",
-      "source": "./image-smith",
-      "description": "Human-in-the-loop workshop for creating and refining image-generation and editing prompts.",
-      "version": "3",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
     {
       "name": "sift-the-web",
       "source": "./sift-the-web",
@@ -39,6 +29,16 @@
       "name": "osu-pattern-lab",
       "source": "./osu-pattern-lab",
       "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests.",
+      "version": "1",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "prompt-smith",
+      "source": "./prompt-smith",
+      "description": "Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /prompt-smith.",
       "version": "1",
       "strict": false,
       "skills": [
