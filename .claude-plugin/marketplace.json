@@ -1,6 +1,6 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: prompt-smith, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: tune-prompt, sift-the-web, elicit, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
@@ -36,9 +36,9 @@
       ]
     },
     {
-      "name": "prompt-smith",
-      "source": "./prompt-smith",
-      "description": "Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /prompt-smith.",
+      "name": "tune-prompt",
+      "source": "./tune-prompt",
+      "description": "Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /tune-prompt.",
       "version": "1",
       "strict": false,
       "skills": [

@@ -1,12 +1,12 @@
 ---
-name: prompt-smith
-description: Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /prompt-smith.
+name: tune-prompt
+description: Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /tune-prompt.
 disable-model-invocation: true
 ---
 
-# Prompt Smith
+# Tune Prompt
 
-Help the user write or improve a prompt for an image, text or video model. Give one strong prompt at a time, as terse as it can be, in plain words that work in any tool. Then refine it with them until they are happy. The user decides what they want and when it is done. Keep feedback easy to give.
+Help the user write or improve a prompt for an image, text or video model. Give one strong prompt at a time, as lean as it can be, in plain words that work in any tool. Then refine it with them until they are happy. The user decides what they want and when it is done. Keep feedback easy to give.
 
 If the user names a model or tool, follow its prompt style, length and settings from then on. Say when you are going from memory, and check current details if you can search. Otherwise, put everything in the words of the prompt itself: shape, length, things to avoid.
 
