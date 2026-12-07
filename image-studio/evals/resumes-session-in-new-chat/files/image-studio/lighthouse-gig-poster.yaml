@@ -1,0 +1,86 @@
+# image-studio session state. Read this before looking back through the chat.
+schema: 1
+project: lighthouse-gig-poster
+created: 2026-12-07T14:10Z
+updated: 2026-12-07T14:55Z
+stage: awaiting_result
+next_action: "Waiting for result of p2 (Vary Region on sea: remove boat, rougher waves). Then p3: Vary Region on title once; if it garbles again, add both text lines in Canva. Bottom line goes to Canva regardless."
+
+model:
+  name: Midjourney
+  version: v7
+  surface: web app
+  inputs: [text, image_refs]
+  edit_method: "Editor: Vary Region"
+  notes: "Long text often garbles; user is fine adding text in Canva if it fails twice."
+
+mode: generate
+
+brief:
+  goal: "Moody gig poster for the band Saltwater Static: a lighthouse in a storm."
+  must_have:
+    - "Lighthouse with a lit beam cutting through rain"
+    - "Rough storm sea"
+    - "Title 'SALTWATER STATIC' large at the top"
+    - "Line 'Live at The Anchor, Dec 19' at the bottom"
+  nice_to_have: ["Teal and burnt-orange palette"]
+  avoid: ["Boats or people", "Cartoon look"]
+  keep: []
+  style: "Screen-print poster, visible grain, limited colors"
+  aspect_ratio: "2:3"
+  text_in_image: ["SALTWATER STATIC", "Live at The Anchor, Dec 19"]
+  assumptions: ["Palette guessed from 'moody'"]
+
+references: []
+
+prompts:
+  current: p2
+  history:
+    - id: p1
+      round: 1
+      kind: generate
+      text: >-
+        Screen-print gig poster, a lone lighthouse on a rock in a violent storm,
+        its beam cutting through slanted rain over rough waves, teal and burnt-orange
+        limited palette, visible print grain, bold title text "SALTWATER STATIC" across
+        the top, small text "Live at The Anchor, Dec 19" at the bottom
+      params: "--ar 2:3 --v 7 --stylize 150 --no boats, people"
+      after_paste: ["Check version is set to 7 in settings"]
+      why: "Led with the poster format so Midjourney commits to a print look."
+    - id: p2
+      round: 2
+      kind: edit
+      base: "result-1 (upscaled)"
+      text: >-
+        Screen-print gig poster, violent storm sea, tall jagged waves breaking
+        with white spray around the base of a lighthouse, empty open water,
+        slanted rain, dark teal and burnt-orange limited palette, visible print grain
+      params: "--v 7 --no boats, people, ship"
+      after_paste:
+        - "Upscale result-1 first, open it in the Editor"
+        - "Vary Region: brush the whole sea band incl. the boat, not the lighthouse"
+        - "Replace the editor prompt with p2"
+      why: "Boat removal and rough sea are the same area, so one region edit fixes both."
+
+results:
+  - round: 1
+    from_prompt: p1
+    image: "result-1.png"
+    from_description: false
+    hits: ["Lighthouse with lit beam", "Slanted rain", "Title placed large at top", "Bottom line placed", "Teal/orange palette", "2:3"]
+    misses: ["Title reads 'SALTWATR STATC'", "Bottom line reads 'Live at The Anchr  Dec 19'", "Sea is calm low hills, not rough storm"]
+    kept: []
+    changed: []
+    drift: ["Boat bottom left (on avoid list)", "Flat vector look, no print grain"]
+    verdict: needs_edit
+    best_so_far: true
+decisions:
+  - "User: layout of result-1 is perfect; edit, don't regenerate."
+  - "Text: one Vary Region try on the title, then Canva (user OK with Canva if text fails twice)."
+checkpoints:
+  - name: layout locked
+    at: 2026-12-07T14:55Z
+    stage: review
+    prompt: p1
+    best_result: 1
+    note: "Layout perfect (user). Left: garbled title + bottom line, stray boat, calm sea, no grain."

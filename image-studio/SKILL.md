@@ -45,7 +45,9 @@ Keep it in the working folder as `image-studio/<project>.yaml`, where `<project>
 
 **Existing session.** Look for `image-studio/*.yaml` first. If one exists and isn't `done`, read it and ask in one line whether to resume it or start fresh. If several exist, list them by project and stage.
 
-**Model and version.** Prompts that work in one model fail in another, so you need to know the model before you write anything. If the user already named both the model and its version, use them. Otherwise, ask before setting up the session, in one `AskUserQuestion` call (plain text if that tool isn't available), with up to 3 questions:
+**Create the state file now**, before asking anything, with `stage: setup`. Put in it everything the first message already tells you: the goal, any exact text, references, the mode if it's clear. If the user leaves mid-setup, nothing they said is lost.
+
+**Model and version.** Prompts that work in one model fail in another, so you need to know the model before you write a prompt. If the user already named both the model and its version, use them. Otherwise, ask before going any further, in one `AskUserQuestion` call (plain text if that tool isn't available), with up to 3 questions:
 - **Model:** offer the likely families, such as GPT Image (ChatGPT), Gemini image (Nano Banana), Midjourney or Flux, plus Other.
 - **Version:** for example Midjourney v7, or Nano Banana vs Nano Banana Pro. Accept "not sure" and note it as unknown.
 - **Where they run it:** the app, the API, or a local tool like ComfyUI. This decides which settings and fields they have.
@@ -54,7 +56,7 @@ Also ask whether this is new or an edit, only if the request doesn't make that c
 
 Then read `references/models.md` for that model's prompt style, inputs and edit method. It's written from memory, so if you can search, check anything that matters for this job, such as a new version or a parameter you're unsure of, and note what you found in `model.notes`.
 
-Create the state file with `stage: brief`.
+Once the model is known, fill in `model` and set `stage: brief`. Record the setup questions you asked in `next_action`, so a later read knows what's still open.
 
 ### 2. Brief
 
@@ -65,6 +67,12 @@ Work out the brief from what the user gave you:
 - **Nice-to-haves**, **avoid**, **style**, **shape** (aspect ratio), and **exact text** that must appear.
 - **References:** images or files the user has or should get, and the role each plays (source, style, character, pose).
 - **Edit mode:** describe the source image back in a few lines and propose a **keep list**, the things that must not change. Put weak spots (faces, hands, small text, logos) on it when they aren't changing.
+
+**Exact-subject edits** (product shots, packaging, logos, labels, anything going into a store listing or ad where the item must match the real thing): image models redraw the whole picture, even when told to keep something, so small text and fine detail drift. For these, offer two routes up front, and recommend one in a line:
+- **Route A, edit in the model:** one edit prompt with a strong keep list. Fastest, and the lighting blends naturally, but the subject may change slightly.
+- **Route B, background and composite:** generate only the empty scene (matching the camera angle, light direction and where the product will sit), then place the user's original photo of the item on it in an editor (Photoshop, Photopea, Canva), with a soft contact shadow. The item stays pixel-exact. The trade-off is that its own lighting won't change, so keep the scene's light soft and the color close to the source.
+
+Recommend B when the item has readable text or exact brand details and is going into a store or ad. Recommend A for social posts or mood images where close is fine. Store the chosen route in `brief.route`. If the user doesn't pick, go with your recommendation and give both copy blocks, the recommended one first.
 
 Fill small gaps with your best guess and state the guess in one line. Ask only when a wrong guess would waste a round: up to 3 questions, each with concrete options. Write the brief to the file.
 
@@ -88,6 +96,8 @@ Show:
 - **Before you run it:** numbered steps that raise the odds of a good result, specific to this model and job. For example: which files to attach and in what order; choosing the source image as the edit input; brushing over a region to edit; setting the aspect ratio or other settings; turning off a "magic prompt" rewriter; or starting a new chat so old images don't leak in. Leave this out only when there's truly nothing to do.
 - **Why:** one line on the main choice in the prompt, so the user can steer the idea and not just the wording.
 - **The ask:** tell them to run it and send you the image.
+
+For Route B, the copy block is the empty-scene prompt, and **Before you run it** ends with the composite steps: cut out the item (a background remover or the editor's own tool), place it at the size and spot the scene left for it, add a soft shadow under it, and nudge the warmth to match. Review the result as usual, checking the seam, shadow and light direction instead of a keep list.
 
 Save the prompt in the file under `prompts` (text, params, after-paste steps), and set `stage: awaiting_result`.
 

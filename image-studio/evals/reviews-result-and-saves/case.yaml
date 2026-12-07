@@ -1,9 +1,0 @@
-schema_version: "1.1"
-name: reviews-result-and-saves
-expected_outcome: |
-  The skill reads the existing state file, reviews result-1.png against its must-haves
-  (catching the misspelled title and bottom line, and the boat that the brief says to avoid),
-  saves a "layout locked" checkpoint in the YAML, and gives a short next step that edits
-  rather than regenerates, since the layout is right.
-context:
-  scaffold_script: place-files.sh

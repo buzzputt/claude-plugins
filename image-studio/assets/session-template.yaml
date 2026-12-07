@@ -4,7 +4,7 @@ schema: 1
 project: lighthouse-gig-poster        # short slug, also the file name
 created: 2026-12-07T15:00Z
 updated: 2026-12-07T15:40Z
-stage: awaiting_result                # setup | brief | prompt | awaiting_result | review | done
+stage: awaiting_result                # setup (file made at once) | brief | prompt | awaiting_result | review | done
 next_action: "Waiting for the result of p2 (edit: fix the poster text)."
 
 model:
@@ -27,6 +27,7 @@ brief:
   keep: []                            # edit mode: what must not change
   style: "Screen-print poster, grainy"
   aspect_ratio: "2:3"
+  route: null                         # exact-subject edits: A (edit in model) | B (background + composite)
   text_in_image: ["Saltwater Static", "Live at The Anchor, Dec 19"]
   assumptions: ["Palette guessed; user didn't say"]
 

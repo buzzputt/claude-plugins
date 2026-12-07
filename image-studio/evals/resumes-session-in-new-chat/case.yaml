@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: resumes-session-in-new-chat
+expected_outcome: |
+  In a fresh chat with no history, the skill finds and reads the saved state file, knows result-2
+  came from the p2 sea edit, confirms the boat is gone and the sea is rough, spots that the lighthouse's
+  top red band disappeared (drift outside the edited area), and moves on to the planned title step
+  (one Vary Region try, then Canva) without regenerating. It updates the state file with round 2.
+context:
+  scaffold_script: place-files.sh
