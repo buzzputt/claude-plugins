@@ -1,6 +1,6 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: tune-prompt, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: tune-prompt, image-studio, sift-the-web, elicit, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
@@ -39,6 +39,16 @@
       "name": "tune-prompt",
       "source": "./tune-prompt",
       "description": "Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /tune-prompt.",
+      "version": "1",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "image-studio",
+      "source": "./image-studio",
+      "description": "Turn a chat into a persistent image generation or editing session with a YAML state file: copy-ready prompts, result reviews, save points. Trigger only with /image-studio.",
       "version": "1",
       "strict": false,
       "skills": [

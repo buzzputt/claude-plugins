@@ -1,0 +1,72 @@
+# image-studio session state. Read this before looking back through the chat.
+# Keep entries short: this is a summary, not a transcript.
+schema: 1
+project: lighthouse-gig-poster        # short slug, also the file name
+created: 2026-12-07T15:00Z
+updated: 2026-12-07T15:40Z
+stage: awaiting_result                # setup | brief | prompt | awaiting_result | review | done
+next_action: "Waiting for the result of p2 (edit: fix the poster text)."
+
+model:
+  name: Midjourney                    # family as the user calls it
+  version: v7                         # or "unknown"
+  surface: web app                    # app, API, ComfyUI, Discord...
+  inputs: [text, image_refs]          # what it accepts: text, image_refs, mask, negative_prompt, params
+  edit_method: "Editor: Vary Region"  # how edits happen here, or "none: regenerate only"
+  notes: "Weak at long text; parameters go at the end of the prompt."
+
+mode: generate                        # generate | edit
+
+brief:
+  goal: "Moody gig poster: lighthouse in a storm, for a band's live show."
+  must_have:
+    - "Lighthouse with a lit beam, storm waves"
+    - "Text 'Saltwater Static' at top, large"
+  nice_to_have: ["Teal and orange palette"]
+  avoid: ["Cartoon look"]
+  keep: []                            # edit mode: what must not change
+  style: "Screen-print poster, grainy"
+  aspect_ratio: "2:3"
+  text_in_image: ["Saltwater Static", "Live at The Anchor, Dec 19"]
+  assumptions: ["Palette guessed; user didn't say"]
+
+references:                           # files the user has or should attach
+  - id: ref1
+    what: "Band logo PNG"
+    role: style                       # source | style | character | pose | logo
+    status: attached                  # attached | requested | not_needed
+
+prompts:
+  current: p2
+  history:
+    - id: p1
+      round: 1
+      kind: generate                  # generate | edit | regenerate
+      text: "..."
+      params: "--ar 2:3 --v 7 --stylize 150"
+      after_paste: ["Set aspect ratio 2:3"]
+      why: "Led with the lighthouse so composition comes first."
+
+results:
+  - round: 1
+    from_prompt: p1
+    image: "result-1.png"             # file name, or "image in chat after p1"
+    from_description: false           # true if judged from the user's words only
+    hits: ["Lighthouse and beam", "Storm waves"]
+    misses: ["Title reads 'SALTWATR STATC'"]
+    kept: []                          # edit mode: keep items still intact
+    changed: []                       # edit mode: keep items that changed
+    drift: ["Extra boat bottom left"]
+    verdict: needs_edit               # done | close | needs_edit | regenerate
+    best_so_far: true
+
+decisions:                            # user calls that should outlast the chat
+  - "Fix the text in an editor if it fails twice."
+
+checkpoints:
+  - name: layout locked
+    at: 2026-12-07T15:35Z
+    stage: review
+    prompt: p1
+    best_result: 1
+    note: "Layout and mood right; only the title text is left."

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: starts-by-asking-model
+expected_outcome: |
+  The user didn't name an image model, so the skill asks which model, version and app they use
+  before writing any prompt, and creates the session's YAML state file at an early stage.
