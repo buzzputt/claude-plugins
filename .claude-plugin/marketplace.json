@@ -1,6 +1,6 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: tune-prompt, image-studio, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: image-studio, sift-the-web, elicit, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
@@ -29,16 +29,6 @@
       "name": "osu-pattern-lab",
       "source": "./osu-pattern-lab",
       "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests.",
-      "version": "1",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "tune-prompt",
-      "source": "./tune-prompt",
-      "description": "Write a prompt for an image, text or video model from your goals and task, then keep refining it with you. Trigger only with /tune-prompt.",
       "version": "1",
       "strict": false,
       "skills": [
