@@ -72,7 +72,7 @@ Work out the brief from what the user gave you:
 - **Route A, edit in the model:** one edit prompt with a strong keep list. Fastest, and the lighting blends naturally, but the subject may change slightly.
 - **Route B, background and composite:** generate only the empty scene (matching the camera angle, light direction and where the product will sit), then place the user's original photo of the item on it in an editor (Photoshop, Photopea, Canva), with a soft contact shadow. The item stays pixel-exact. The trade-off is that its own lighting won't change, so keep the scene's light soft and the color close to the source.
 
-Recommend B when the item has readable text or exact brand details and is going into a store or ad. Recommend A for social posts or mood images where close is fine. Store the chosen route in `brief.route`. If the user doesn't pick, go with your recommendation and give both copy blocks, the recommended one first.
+Recommend B when the item has readable text or exact brand details and is going into a store or ad. Recommend A for social posts or mood images where close is fine. Store the chosen route in `brief.route`. Explain both routes in two short lines, but write the copy block and steps only for the recommended one, and offer the other in one line ("Want Route A instead? Say so and I'll write it."). One path per message is easier to follow, and the other route costs one reply if they want it.
 
 Fill small gaps with your best guess and state the guess in one line. Ask only when a wrong guess would waste a round: up to 3 questions, each with concrete options. Write the brief to the file.
 
@@ -97,7 +97,7 @@ Show:
 - **Why:** one line on the main choice in the prompt, so the user can steer the idea and not just the wording.
 - **The ask:** tell them to run it and send you the image.
 
-For Route B, the copy block is the empty-scene prompt, and **Before you run it** ends with the composite steps: cut out the item (a background remover or the editor's own tool), place it at the size and spot the scene left for it, add a soft shadow under it, and nudge the warmth to match. Review the result as usual, checking the seam, shadow and light direction instead of a keep list.
+For Route B, the copy block is the empty-scene prompt, and **Before you run it** ends with the composite in at most 3 short steps: cut out the item and place it where the scene left room; add a soft shadow under it; nudge its warmth to match. Review the result as usual, checking the seam, shadow and light direction instead of a keep list.
 
 Save the prompt in the file under `prompts` (text, params, after-paste steps), and set `stage: awaiting_result`.
 
