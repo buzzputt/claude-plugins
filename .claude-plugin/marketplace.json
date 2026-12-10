@@ -1,6 +1,6 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: googly, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: googly, pinpoint, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
@@ -16,8 +16,8 @@
       ]
     },
     {
-      "name": "elicit",
-      "source": "./elicit",
+      "name": "pinpoint",
+      "source": "./pinpoint",
       "description": "Ask a few focused questions about the person's core intent before starting a vague or costly request.",
       "version": "2",
       "strict": false,
