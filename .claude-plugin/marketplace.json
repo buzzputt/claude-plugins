@@ -1,6 +1,6 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: image-studio, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: sift-the-web, elicit, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
@@ -29,16 +29,6 @@
       "name": "osu-pattern-lab",
       "source": "./osu-pattern-lab",
       "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests.",
-      "version": "1",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "image-studio",
-      "source": "./image-studio",
-      "description": "Turn a chat into a persistent image generation or editing session with a YAML state file: copy-ready prompts, result reviews, save points. Trigger only with /image-studio.",
       "version": "1",
       "strict": false,
       "skills": [
