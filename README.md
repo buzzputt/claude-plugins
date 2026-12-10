@@ -21,7 +21,7 @@ Then install any plugin:
 | Plugin | What it does | How to use it |
 |---|---|---|
 | `elicit` | Asks a few short questions to find out what you really want before starting. | `/elicit`, or "ask me questions" |
-| `sift-the-web` | Turns your question into better searches, skips junk domains, and tells you how solid the answer is. | `/sift-the-web <your question>` (command only) |
+| `googly` | Turns your question into better searches, skips junk domains, and tells you how solid the answer is. | `/googly <your question>` (command only) |
 | `osu-pattern-lab` | Builds a personal osu!standard pattern library from your beatmaps and suggests patterns from a plain-language vibe. | Upload beatmaps, then describe the feel you want |
 
 ## Layout
@@ -32,7 +32,7 @@ Then install any plugin:
 │   └── marketplace.json      the list of plugins
 ├── elicit/
 │   └── SKILL.md
-├── sift-the-web/
+├── googly/
 │   ├── SKILL.md
 │   └── blocklist.txt
 ├── osu-pattern-lab/

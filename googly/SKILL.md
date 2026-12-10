@@ -1,14 +1,14 @@
 ---
-name: sift-the-web
-description: Search the web smarter and say how solid the answer is. Skips junk sites and blocklisted domains. Trigger only with /sift-the-web, followed by the question.
+name: googly
+description: Search the web smarter and say how solid the answer is. Skips junk sites and blocklisted domains. Trigger only with /googly, followed by the question.
 disable-model-invocation: true
 ---
 
-# sift-the-web
+# googly
 
 Web search is full of affiliate lists, content farms and AI filler. Search better than the user's own wording, and say how solid the answer is.
 
-Run only when the user types `/sift-the-web`. Everything after it is the question. Never start on your own.
+Run only when the user types `/googly`. Everything after it is the question. Never start on your own.
 
 ## 1. Read the blocklist
 
@@ -69,7 +69,7 @@ bestof*reviews.com
 
 ## Example
 
-**User:** `/sift-the-web why does my sourdough come out gummy`
+**User:** `/googly why does my sourdough come out gummy`
 
 **Reading:** dense, wet crumb even after baking.
 **Searches:** "sourdough gummy crumb underproofed vs overproofed", "sourdough gummy crumb King Arthur OR Serious Eats", "sourdough gummy reddit r/Sourdough fix"

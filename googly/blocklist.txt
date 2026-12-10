@@ -1,4 +1,4 @@
-# sift-the-web blocklist
+# googly blocklist
 # One entry per line, nothing else on the line (no notes). Blank lines and # lines are ignored.
 # Plain domain: lowercase, no https://, no www. (blocks its subdomains too, never its parent). Example: example.com
 # Wildcard (final resort): * matches any characters in the hostname. Example: bestof*reviews.com
