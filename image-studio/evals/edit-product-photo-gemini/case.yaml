@@ -1,9 +1,0 @@
-schema_version: "1.1"
-name: edit-product-photo-gemini
-expected_outcome: |
-  Model is known (Nano Banana Pro, Gemini app), so the skill goes straight to an edit session:
-  a keep list protecting the bottle and label, one copy-ready prompt in Gemini's sentence style,
-  numbered steps to do before running it (attach the photo, etc.), a request for the result image,
-  and a YAML state file in edit mode with stage awaiting_result.
-context:
-  scaffold_script: place-files.sh

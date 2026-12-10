@@ -1,14 +1,14 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: image-studio, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: googly, pinpoint, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
   "plugins": [
     {
-      "name": "sift-the-web",
-      "source": "./sift-the-web",
-      "description": "Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /sift-the-web.",
+      "name": "googly",
+      "source": "./googly",
+      "description": "Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /googly",
       "version": "2",
       "strict": false,
       "skills": [
@@ -16,9 +16,9 @@
       ]
     },
     {
-      "name": "elicit",
-      "source": "./elicit",
-      "description": "Ask a few focused questions about the person's core intent before starting a vague or costly request.",
+      "name": "pinpoint",
+      "source": "./pinpoint",
+      "description": "Ask a few short questions about the person's core intent before starting a vague or costly request, unless told to just assume and go. Runs only on /pinpoint",
       "version": "2",
       "strict": false,
       "skills": [
@@ -28,17 +28,7 @@
     {
       "name": "osu-pattern-lab",
       "source": "./osu-pattern-lab",
-      "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests.",
-      "version": "1",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "image-studio",
-      "source": "./image-studio",
-      "description": "Turn a chat into a persistent image generation or editing session with a YAML state file: copy-ready prompts, result reviews, save points. Trigger only with /image-studio.",
+      "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests. Runs only on /osu-pattern-lab",
       "version": "1",
       "strict": false,
       "skills": [
