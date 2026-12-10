@@ -8,7 +8,7 @@
     {
       "name": "googly",
       "source": "./googly",
-      "description": "Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /googly.",
+      "description": "Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /googly",
       "version": "2",
       "strict": false,
       "skills": [
@@ -18,7 +18,7 @@
     {
       "name": "pinpoint",
       "source": "./pinpoint",
-      "description": "Ask a few focused questions about the person's core intent before starting a vague or costly request.",
+      "description": "Ask a few short questions about the person's core intent before starting a vague or costly request, unless told to just assume and go. Runs only on /pinpoint",
       "version": "2",
       "strict": false,
       "skills": [
@@ -28,7 +28,7 @@
     {
       "name": "osu-pattern-lab",
       "source": "./osu-pattern-lab",
-      "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests.",
+      "description": "Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests. Runs only on /osu-pattern-lab",
       "version": "1",
       "strict": false,
       "skills": [
