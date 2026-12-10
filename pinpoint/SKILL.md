@@ -1,9 +1,9 @@
 ---
-name: elicit
-description: Ask a few short questions to find out what the person really wants, using the question widgets. Use on /elicit, on "ask me questions", "interview me", "clarify what I want", or when a request is too vague to start or too costly to guess. Skip it when the request is clear.
+name: pinpoint
+description: Ask a few short questions to find out what the person really wants, using the question widgets. Use on /pinpoint, on "ask me questions", "interview me", "clarify what I want", or when a request is too vague to start or too costly to guess. Skip it when the request is clear.
 ---
 
-# /elicit
+# /pinpoint
 
 Find out what the person really wants by asking a few short questions. Ask about the big things, not the small ones.
 

@@ -1,14 +1,14 @@
 {
   "name": "buzzputt-plugins",
-  "description": "Standalone skills: image-studio, sift-the-web, elicit, and osu-pattern-lab.",
+  "description": "Standalone skills: image-studio, googly, pinpoint, and osu-pattern-lab.",
   "owner": {
     "name": "buzzputt"
   },
   "plugins": [
     {
-      "name": "sift-the-web",
-      "source": "./sift-the-web",
-      "description": "Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /sift-the-web.",
+      "name": "googly",
+      "source": "./googly",
+      "description": "Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /googly.",
       "version": "2",
       "strict": false,
       "skills": [
@@ -16,8 +16,8 @@
       ]
     },
     {
-      "name": "elicit",
-      "source": "./elicit",
+      "name": "pinpoint",
+      "source": "./pinpoint",
       "description": "Ask a few focused questions about the person's core intent before starting a vague or costly request.",
       "version": "2",
       "strict": false,
