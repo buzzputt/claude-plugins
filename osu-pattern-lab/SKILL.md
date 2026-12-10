@@ -1,6 +1,7 @@
 ---
 name: osu-pattern-lab
 description: Build a personal osu!standard pattern library from uploaded beatmaps and get pattern ideas from natural-language vibe requests. Runs only on /osu-pattern-lab
+disable-model-invocation: true
 ---
 
 # osu-pattern-lab

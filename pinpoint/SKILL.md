@@ -1,6 +1,7 @@
 ---
 name: pinpoint
 description: Ask a few short questions about the person's core intent before starting a vague or costly request, unless told to just assume and go. Runs only on /pinpoint
+disable-model-invocation: true
 ---
 
 # /pinpoint
