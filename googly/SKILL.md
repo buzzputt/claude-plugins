@@ -1,6 +1,6 @@
 ---
 name: googly
-description: Search the web smarter and say how solid the answer is. Skips junk sites and blocklisted domains. Trigger only with /googly, followed by the question.
+description: Search the web smarter, skip junk and blocklisted sites, and get answers with source-quality notes. Runs only on /googly
 disable-model-invocation: true
 ---
 
